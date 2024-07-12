@@ -2,6 +2,7 @@ package player
 
 import (
 	"context"
+	"fmt"
 )
 
 // PlayerService defines an interface for interacting with the Player domain.
@@ -24,5 +25,19 @@ func NewPlayerService(repo PlayerRepository) *playerService {
 
 // GetPlayers gets all players.
 func (p *playerService) GetPlayers(ctx context.Context) ([]*Player, error) {
-	return p.repo.FetchPlayers(ctx)
+	apiPlayers, err := p.repo.FetchPlayers(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("unable to fetch players: %w", err)
+	}
+
+	var players = make([]*Player, len(apiPlayers))
+	for i, player := range apiPlayers {
+		players[i] = &Player{
+			RealName:   player.RealName,
+			PlayerName: player.PlayerName,
+			Asset:      player.Asset,
+		}
+	}
+
+	return players, nil
 }

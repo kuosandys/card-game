@@ -5,28 +5,30 @@ import (
 	"errors"
 	"reflect"
 	"testing"
+
+	"github.com/kuosandys/omnevo-card-game/backend/internal/api"
 )
 
 type MockPlayerRepository struct {
-	players []*Player
+	players []*api.ApiPlayer
 	err     error
 }
 
-func (m *MockPlayerRepository) FetchPlayers(ctx context.Context) ([]*Player, error) {
+func (m *MockPlayerRepository) FetchPlayers(ctx context.Context) ([]*api.ApiPlayer, error) {
 	return m.players, m.err
 }
 
 func TestPlayerService_GetPlayers(t *testing.T) {
 	testCases := []struct {
 		name            string
-		mockPlayers     []*Player
+		mockPlayers     []*api.ApiPlayer
 		mockError       error
 		expectedPlayers []*Player
 		expectedError   error
 	}{
 		{
 			name: "it gets list of players",
-			mockPlayers: []*Player{
+			mockPlayers: []*api.ApiPlayer{
 				{RealName: "Baymax", PlayerName: "baymax123", Asset: "meow"},
 				{RealName: "Test Name", PlayerName: "testplayer", Asset: "Test asset"},
 			},
@@ -39,7 +41,7 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 		},
 		{
 			name:            "it handles an empty list of players",
-			mockPlayers:     []*Player{},
+			mockPlayers:     []*api.ApiPlayer{},
 			mockError:       nil,
 			expectedPlayers: []*Player{},
 			expectedError:   nil,

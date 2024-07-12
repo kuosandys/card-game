@@ -1,0 +1,10 @@
+type Player {
+  id: String!
+  realName: String!
+  playerName: String!
+  asset: String!
+}
+
+type Query {
+  players: [Player!]!
+}
