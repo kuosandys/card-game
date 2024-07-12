@@ -5,28 +5,23 @@ import (
 )
 
 type Config struct {
-	Port          string
-	PlayersAPIURL string
+	Port        string
+	CardGameAPI string
 }
 
 func Load() (*Config, error) {
 	v := viper.New()
 
-	v.SetConfigFile(".env")
+	v.SetConfigFile("../.env")
 	v.SetConfigType("env")
 
-	err := v.ReadInConfig()
-	if err != nil {
-		return nil, err
-	}
+	_ = v.ReadInConfig()
 
-	v.SetDefault("PORT", "8080")
-	v.SetDefault("PLAYERS_API_URL", "https://opensource.aoe.com/the-card-game-data/player.json")
-
-	v.AutomaticEnv()
+	v.SetDefault("BACKEND_PORT", "8080")
+	v.SetDefault("CARD_GAME_API", "https://opensource.aoe.com/the-card-game-data")
 
 	return &Config{
-		Port:          v.GetString("PORT"),
-		PlayersAPIURL: v.GetString("PLAYERS_API_URL"),
+		Port:        v.GetString("BACKEND_PORT"),
+		CardGameAPI: v.GetString("CARD_GAME_API"),
 	}, nil
 }
