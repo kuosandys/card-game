@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"github.com/kuosandys/omnevo-card-game/backend/internal/graphql/model"
+	"github.com/kuosandys/omnevo-card-game/backend/player"
 )
 
 // Players is the resolver for the players field.
@@ -17,17 +18,12 @@ func (r *queryResolver) Players(ctx context.Context) ([]*model.Player, error) {
 		return nil, err
 	}
 
-	gqlPlayers := make([]*model.Player, len(domainPlayers))
-
+	graphQLPlayers := make([]*model.Player, len(domainPlayers))
 	for i, domainPlayer := range domainPlayers {
-		gqlPlayers[i] = &model.Player{
-			RealName:   domainPlayer.RealName,
-			PlayerName: domainPlayer.PlayerName,
-			Asset:      domainPlayer.Asset,
-		}
+		graphQLPlayers[i] = player.ToGraphQLPlayer(domainPlayer)
 	}
 
-	return gqlPlayers, nil
+	return graphQLPlayers, nil
 }
 
 // Query returns QueryResolver implementation.

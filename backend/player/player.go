@@ -1,7 +1,7 @@
 package player
 
 type Player struct {
-	Id         string
+	ID         string
 	RealName   string
 	PlayerName string
 	Asset      string

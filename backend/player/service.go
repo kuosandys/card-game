@@ -31,12 +31,8 @@ func (p *playerService) GetPlayers(ctx context.Context) ([]*Player, error) {
 	}
 
 	var players = make([]*Player, len(apiPlayers))
-	for i, player := range apiPlayers {
-		players[i] = &Player{
-			RealName:   player.RealName,
-			PlayerName: player.PlayerName,
-			Asset:      player.Asset,
-		}
+	for i, apiPlayer := range apiPlayers {
+		players[i] = ToDomainPlayer(apiPlayer, i+1)
 	}
 
 	return players, nil

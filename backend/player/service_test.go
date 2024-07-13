@@ -34,8 +34,8 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 			},
 			mockError: nil,
 			expectedPlayers: []*Player{
-				{RealName: "Baymax", PlayerName: "baymax123", Asset: "meow"},
-				{RealName: "Test Name", PlayerName: "testplayer", Asset: "Test asset"},
+				{RealName: "Baymax", PlayerName: "baymax123", Asset: "meow", ID: "1"},
+				{RealName: "Test Name", PlayerName: "testplayer", Asset: "Test asset", ID: "2"},
 			},
 			expectedError: nil,
 		},
