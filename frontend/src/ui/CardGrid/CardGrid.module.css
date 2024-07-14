@@ -1,0 +1,15 @@
+.cardGrid {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(clamp(16rem, calc(100% - 2 * var(--space-s)), 30%), 1fr)
+  );
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cardItem {
+  min-width: 16rem;
+}

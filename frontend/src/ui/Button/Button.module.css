@@ -1,0 +1,34 @@
+.button {
+  cursor: pointer;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--border-radius-s);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.primary {
+  composes: button;
+  background-color: var(--color-button-primary);
+  color: var(--color-text-inverse);
+}
+
+.primary:hover,
+.primary:active,
+.selected {
+  background-color: var(--color-button-primary-hover);
+}
+
+.secondary {
+  composes: button;
+  background-color: var(--color-button-secondary);
+  color: var(--color-text);
+}
+
+.secondary:hover,
+.secondary:active,
+.selected {
+  background-color: var(--color-button-secondary-hover);
+}

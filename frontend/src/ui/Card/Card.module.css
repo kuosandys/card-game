@@ -1,0 +1,22 @@
+.card {
+  background-color: var(--color-background-secondary);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--border-radius-m);
+  cursor: pointer;
+  padding: 0;
+  text-align: start;
+  width: 100%;
+}
+
+.card:hover,
+.card:focus,
+.card:focus-within {
+  background-color: var(--color-background-active);
+  border-color: var(--color-border-active);
+  outline: transparent;
+}
+
+.selected {
+  background-color: var(--color-background-active);
+  border-color: var(--color-border-active);
+}
