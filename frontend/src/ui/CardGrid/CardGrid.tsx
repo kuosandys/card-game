@@ -1,7 +1,7 @@
 import { Card } from './Card';
 import styles from './CardGrid.module.css';
 
-interface Props<T> {
+interface Props<T> extends React.HTMLAttributes<HTMLUListElement> {
   items: T[];
   getCardLabel: (item: T) => string;
   onClickCard: (item: T) => void;
@@ -15,9 +15,10 @@ export const CardGrid = <T extends { id: string }>({
   renderItem,
   onClickCard,
   selectedItems,
+  ...restProps
 }: Props<T>) => {
   return (
-    <ul className={styles.cardGrid}>
+    <ul className={styles.cardGrid} {...restProps}>
       {items.map((item) => (
         <li className={styles.cardItem} key={item.id}>
           <Card

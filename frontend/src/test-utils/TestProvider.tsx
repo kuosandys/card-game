@@ -6,10 +6,14 @@ interface TestProviderProps {
   mocks?: MockedResponse[];
 }
 
-export const TestProvider = ({ children, mocks = [] }: TestProviderProps) => {
+const TestProvider = ({ children, mocks = [] }: TestProviderProps) => {
   return (
     <MockedProvider mocks={mocks} addTypename={false}>
       {children}
     </MockedProvider>
   );
 };
+
+export const withTestProvider = (children: React.ReactNode) => (
+  <TestProvider>{children}</TestProvider>
+);

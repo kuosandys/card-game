@@ -34,3 +34,21 @@ export const mockMutation = <T>(mockData: T) => {
     error: undefined,
   });
 };
+
+export const mockMutationLoading = () => {
+  return vi.spyOn(api, 'useMutation').mockReturnValue({
+    mutate: vi.fn(),
+    data: undefined,
+    isLoading: true,
+    error: undefined,
+  });
+};
+
+export const mockMutationError = (error: Error) => {
+  return vi.spyOn(api, 'useMutation').mockReturnValue({
+    mutate: vi.fn(),
+    data: undefined,
+    isLoading: false,
+    error,
+  });
+};

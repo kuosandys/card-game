@@ -17,14 +17,8 @@ export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
   const { submitPlayer, isLoading, data, error } = usePlayerSubmit();
 
   return (
-    <Box
-      pad="lg"
-      background="secondary"
-      gap="md"
-      aria-label="Player Details"
-      className={styles.container}
-    >
-      <form className={styles.form}>
+    <Box pad="lg" background="secondary" gap="md" className={styles.container}>
+      <form className={styles.form} aria-label="Player Details">
         <Box direction="column" gap="md">
           <label htmlFor="realName" className={styles.label}>
             <Typography variant="p">Real Name:</Typography>

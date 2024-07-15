@@ -24,6 +24,7 @@ export default defineConfig({
     coverage: {
       include: ['src/**'],
     },
+    setupFiles: ['./src/test-utils/setUpTests.ts'],
   },
   define: {
     'process.env.BACKEND_PORT': process.env.BACKEND_PORT,
