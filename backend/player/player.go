@@ -1,5 +1,10 @@
 package player
 
+const (
+	SortOrderAsc  SortOrder = "ASC"
+	SortOrderDesc SortOrder = "DESC"
+)
+
 type Player struct {
 	ID         string
 	RealName   string
@@ -8,8 +13,3 @@ type Player struct {
 }
 
 type SortOrder string
-
-const (
-	SortOrderAsc  SortOrder = "ASC"
-	SortOrderDesc SortOrder = "DESC"
-)

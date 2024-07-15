@@ -1,22 +1,16 @@
 package player
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
+	"os"
 	"reflect"
 	"testing"
 
 	"github.com/kuosandys/omnevo-card-game/backend/internal/api"
 )
-
-type MockPlayerRepository struct {
-	players []*api.ApiPlayer
-	err     error
-}
-
-func (m *MockPlayerRepository) FetchPlayers(ctx context.Context) ([]*api.ApiPlayer, error) {
-	return m.players, m.err
-}
 
 func TestPlayerService_GetPlayers(t *testing.T) {
 	realName := "realName"
@@ -34,7 +28,7 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 		expectedError   error
 	}{
 		{
-			name: "it gets list of players",
+			name: "gets list of players",
 			mockPlayers: []*api.ApiPlayer{
 				{RealName: "Baymax", PlayerName: "baymax123", Asset: "bay"},
 				{RealName: "Aardvark", PlayerName: "aardvark231", Asset: "bark"},
@@ -51,7 +45,7 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 			expectedError: nil,
 		},
 		{
-			name:            "it handles an empty list of players",
+			name:            "handles an empty list of players",
 			mockPlayers:     []*api.ApiPlayer{},
 			mockError:       nil,
 			sortBy:          nil,
@@ -60,7 +54,7 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 			expectedError:   nil,
 		},
 		{
-			name:            "it handles repository errors",
+			name:            "handles repository errors",
 			mockPlayers:     nil,
 			mockError:       errors.New("repository error"),
 			sortBy:          nil,
@@ -127,4 +121,34 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestPlayerService_SubmitPlayer(t *testing.T) {
+	t.Run("successfully submits a player", func(t *testing.T) {
+		mockRepo := &MockPlayerRepository{}
+		playerService := NewPlayerService(mockRepo)
+
+		// TODO: update test case after submission is implemented.
+		r, w, _ := os.Pipe()
+		os.Stdout = w
+
+		_, err := playerService.SubmitPlayer(context.Background(), &Player{
+			RealName:   "New",
+			PlayerName: "new123",
+			Asset:      "new",
+		})
+		if err != nil {
+			t.Errorf("Unexpected error: %v", err)
+		}
+		w.Close()
+
+		var buf bytes.Buffer
+		io.Copy(&buf, r)
+		got := buf.String()
+		want := "Received player submission: {RealName:New PlayerName:new123 Asset:new}\n"
+
+		if got != want {
+			t.Errorf("Expected log %q but got %q", want, got)
+		}
+	})
 }

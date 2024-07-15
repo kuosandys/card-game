@@ -9,6 +9,7 @@ import (
 // PlayerService defines an interface for interacting with the Player domain.
 type PlayerService interface {
 	GetPlayers(ctx context.Context, sortBy *string, sortOrder *SortOrder) ([]*Player, error)
+	SubmitPlayer(ctx context.Context, player *Player) (*Player, error)
 }
 
 type playerService struct {
@@ -33,7 +34,7 @@ func (p *playerService) GetPlayers(ctx context.Context, sortBy *string, sortOrde
 
 	var players = make([]*Player, len(apiPlayers))
 	for i, apiPlayer := range apiPlayers {
-		players[i] = ToDomainPlayer(apiPlayer, i+1)
+		players[i] = FromApiPlayer(apiPlayer, i+1)
 	}
 
 	if sortBy != nil {
@@ -47,6 +48,7 @@ func (p *playerService) GetPlayers(ctx context.Context, sortBy *string, sortOrde
 	return players, nil
 }
 
+// sortPlayers sorts a list of players by a given sort by field and sort order.
 func sortPlayers(players []*Player, sortBy string, sortOrder SortOrder) []*Player {
 	sort.Slice(players, func(a, b int) bool {
 		var comparison bool
@@ -66,4 +68,11 @@ func sortPlayers(players []*Player, sortBy string, sortOrder SortOrder) []*Playe
 	})
 
 	return players
+}
+
+// SubmitPlayer submits a player.
+func (p *playerService) SubmitPlayer(ctx context.Context, player *Player) (*Player, error) {
+	// TODO: implement player submission.
+	fmt.Printf("Received player submission: %+v\n", *ToApiPlayer(player))
+	return player, nil
 }

@@ -11,6 +11,18 @@ import (
 	"github.com/kuosandys/omnevo-card-game/backend/player"
 )
 
+// SubmitPlayer is the resolver for the submitPlayer field.
+func (r *mutationResolver) SubmitPlayer(ctx context.Context, input model.PlayerInput) (*model.Player, error) {
+	domainPlayer := player.FromGraphQLPlayer(input)
+
+	submittedPlayer, err := r.PlayerService.SubmitPlayer(ctx, domainPlayer)
+	if err != nil {
+		return nil, err
+	}
+
+	return player.ToGraphQLPlayer(submittedPlayer), nil
+}
+
 // Players is the resolver for the players field.
 func (r *queryResolver) Players(ctx context.Context, sort *model.PlayerSortInput) ([]*model.Player, error) {
 	var sortBy *string
@@ -39,7 +51,11 @@ func (r *queryResolver) Players(ctx context.Context, sort *model.PlayerSortInput
 	return graphQLPlayers, nil
 }
 
+// Mutation returns MutationResolver implementation.
+func (r *Resolver) Mutation() MutationResolver { return &mutationResolver{r} }
+
 // Query returns QueryResolver implementation.
 func (r *Resolver) Query() QueryResolver { return &queryResolver{r} }
 
+type mutationResolver struct{ *Resolver }
 type queryResolver struct{ *Resolver }

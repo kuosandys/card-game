@@ -8,7 +8,17 @@ import (
 	"strconv"
 )
 
+type Mutation struct {
+}
+
 type Player struct {
+	ID         string `json:"id"`
+	RealName   string `json:"realName"`
+	PlayerName string `json:"playerName"`
+	Asset      string `json:"asset"`
+}
+
+type PlayerInput struct {
 	ID         string `json:"id"`
 	RealName   string `json:"realName"`
 	PlayerName string `json:"playerName"`

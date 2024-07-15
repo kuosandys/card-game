@@ -18,3 +18,14 @@ input PlayerSortInput {
 type Query {
   players(sort: PlayerSortInput): [Player!]!
 }
+
+input PlayerInput {
+  id: String!
+  realName: String!
+  playerName: String!
+  asset: String!
+}
+
+type Mutation {
+  submitPlayer(input: PlayerInput!): Player!
+}
