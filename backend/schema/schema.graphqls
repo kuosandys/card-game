@@ -1,3 +1,8 @@
+enum SortOrder {
+  ASC
+  DESC
+}
+
 type Player {
   id: String!
   realName: String!
@@ -5,6 +10,11 @@ type Player {
   asset: String!
 }
 
+input PlayerSortInput {
+  sortBy: String
+  sortOrder: SortOrder
+}
+
 type Query {
-  players: [Player!]!
+  players(sort: PlayerSortInput): [Player!]!
 }

@@ -53,12 +53,12 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
-		Players func(childComplexity int) int
+		Players func(childComplexity int, sort *model.PlayerSortInput) int
 	}
 }
 
 type QueryResolver interface {
-	Players(ctx context.Context) ([]*model.Player, error)
+	Players(ctx context.Context, sort *model.PlayerSortInput) ([]*model.Player, error)
 }
 
 type executableSchema struct {
@@ -113,7 +113,12 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		return e.complexity.Query.Players(childComplexity), true
+		args, err := ec.field_Query_players_args(context.TODO(), rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Query.Players(childComplexity, args["sort"].(*model.PlayerSortInput)), true
 
 	}
 	return 0, false
@@ -122,7 +127,9 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	rc := graphql.GetOperationContext(ctx)
 	ec := executionContext{rc, e, 0, 0, make(chan graphql.DeferredResult)}
-	inputUnmarshalMap := graphql.BuildUnmarshalerMap()
+	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
+		ec.unmarshalInputPlayerSortInput,
+	)
 	first := true
 
 	switch rc.Operation.Operation {
@@ -204,15 +211,25 @@ func (ec *executionContext) introspectType(name string) (*introspection.Type, er
 }
 
 var sources = []*ast.Source{
-	{Name: "../../schema/schema.graphqls", Input: `type Player {
+	{Name: "../../schema/schema.graphqls", Input: `enum SortOrder {
+  ASC
+  DESC
+}
+
+type Player {
   id: String!
   realName: String!
   playerName: String!
   asset: String!
 }
 
+input PlayerSortInput {
+  sortBy: String
+  sortOrder: SortOrder
+}
+
 type Query {
-  players: [Player!]!
+  players(sort: PlayerSortInput): [Player!]!
 }
 `, BuiltIn: false},
 }
@@ -234,6 +251,21 @@ func (ec *executionContext) field_Query___type_args(ctx context.Context, rawArgs
 		}
 	}
 	args["name"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_players_args(ctx context.Context, rawArgs map[string]interface{}) (map[string]interface{}, error) {
+	var err error
+	args := map[string]interface{}{}
+	var arg0 *model.PlayerSortInput
+	if tmp, ok := rawArgs["sort"]; ok {
+		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sort"))
+		arg0, err = ec.unmarshalOPlayerSortInput2ᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐPlayerSortInput(ctx, tmp)
+		if err != nil {
+			return nil, err
+		}
+	}
+	args["sort"] = arg0
 	return args, nil
 }
 
@@ -465,7 +497,7 @@ func (ec *executionContext) _Query_players(ctx context.Context, field graphql.Co
 	}()
 	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (interface{}, error) {
 		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Query().Players(rctx)
+		return ec.resolvers.Query().Players(rctx, fc.Args["sort"].(*model.PlayerSortInput))
 	})
 	if err != nil {
 		ec.Error(ctx, err)
@@ -482,7 +514,7 @@ func (ec *executionContext) _Query_players(ctx context.Context, field graphql.Co
 	return ec.marshalNPlayer2ᚕᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐPlayerᚄ(ctx, field.Selections, res)
 }
 
-func (ec *executionContext) fieldContext_Query_players(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+func (ec *executionContext) fieldContext_Query_players(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Query",
 		Field:      field,
@@ -501,6 +533,17 @@ func (ec *executionContext) fieldContext_Query_players(_ context.Context, field 
 			}
 			return nil, fmt.Errorf("no field named %q was found under type Player", field.Name)
 		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_players_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
 	}
 	return fc, nil
 }
@@ -2407,6 +2450,40 @@ func (ec *executionContext) fieldContext___Type_specifiedByURL(_ context.Context
 
 // region    **************************** input.gotpl *****************************
 
+func (ec *executionContext) unmarshalInputPlayerSortInput(ctx context.Context, obj interface{}) (model.PlayerSortInput, error) {
+	var it model.PlayerSortInput
+	asMap := map[string]interface{}{}
+	for k, v := range obj.(map[string]interface{}) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"sortBy", "sortOrder"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "sortBy":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sortBy"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SortBy = data
+		case "sortOrder":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sortOrder"))
+			data, err := ec.unmarshalOSortOrder2ᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐSortOrder(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SortOrder = data
+		}
+	}
+
+	return it, nil
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -3228,6 +3305,30 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	}
 	res := graphql.MarshalBoolean(*v)
 	return res
+}
+
+func (ec *executionContext) unmarshalOPlayerSortInput2ᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐPlayerSortInput(ctx context.Context, v interface{}) (*model.PlayerSortInput, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputPlayerSortInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalOSortOrder2ᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐSortOrder(ctx context.Context, v interface{}) (*model.SortOrder, error) {
+	if v == nil {
+		return nil, nil
+	}
+	var res = new(model.SortOrder)
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOSortOrder2ᚖgithubᚗcomᚋkuosandysᚋomnevoᚑcardᚑgameᚋbackendᚋinternalᚋgraphqlᚋmodelᚐSortOrder(ctx context.Context, sel ast.SelectionSet, v *model.SortOrder) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return v
 }
 
 func (ec *executionContext) unmarshalOString2ᚖstring(ctx context.Context, v interface{}) (*string, error) {

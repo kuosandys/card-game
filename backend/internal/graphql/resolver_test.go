@@ -15,7 +15,7 @@ type MockPlayerService struct {
 	err     error
 }
 
-func (m *MockPlayerService) GetPlayers(ctx context.Context) ([]*player.Player, error) {
+func (m *MockPlayerService) GetPlayers(ctx context.Context, sortBy *string, sortOrder *player.SortOrder) ([]*player.Player, error) {
 	return m.players, m.err
 }
 
@@ -57,7 +57,7 @@ func TestPlayerResolvers(t *testing.T) {
 			}
 			resolver := &Resolver{PlayerService: MockPlayerService}
 			query := &queryResolver{resolver}
-			players, err := query.Players(context.Background())
+			players, err := query.Players(context.Background(), nil)
 
 			if tc.expectError && err == nil {
 				t.Errorf("Expected error but got no error")

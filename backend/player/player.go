@@ -6,3 +6,10 @@ type Player struct {
 	PlayerName string
 	Asset      string
 }
+
+type SortOrder string
+
+const (
+	SortOrderAsc  SortOrder = "ASC"
+	SortOrderDesc SortOrder = "DESC"
+)

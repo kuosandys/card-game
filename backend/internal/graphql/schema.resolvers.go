@@ -12,8 +12,21 @@ import (
 )
 
 // Players is the resolver for the players field.
-func (r *queryResolver) Players(ctx context.Context) ([]*model.Player, error) {
-	domainPlayers, err := r.PlayerService.GetPlayers(ctx)
+func (r *queryResolver) Players(ctx context.Context, sort *model.PlayerSortInput) ([]*model.Player, error) {
+	var sortBy *string
+	var sortOrder *player.SortOrder
+
+	if sort != nil {
+		if sort.SortBy != nil {
+			sortBy = sort.SortBy
+		}
+		if sort.SortOrder != nil {
+			playerSortOrder := player.SortOrder(*sort.SortOrder)
+			sortOrder = &playerSortOrder
+		}
+	}
+
+	domainPlayers, err := r.PlayerService.GetPlayers(ctx, sortBy, sortOrder)
 	if err != nil {
 		return nil, err
 	}
