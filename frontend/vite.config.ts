@@ -16,6 +16,15 @@ export default defineConfig({
   server: {
     port: parseInt(process.env.FRONTEND_PORT || '3000'),
   },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    include: ['**/__tests__/**'],
+    exclude: ['**/node_modules/**'],
+    coverage: {
+      include: ['src/**'],
+    },
+  },
   define: {
     'process.env.BACKEND_PORT': process.env.BACKEND_PORT,
   },

@@ -1,29 +1,31 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
 
-import { useQuery } from '@/api';
+import {
+  TestProvider,
+  mockQuery,
+  mockQueryError,
+  mockQueryLoading,
+} from '@/test-utils';
 
 import { Players } from '../Players';
-
-jest.mock('@/api', () => ({
-  useQuery: jest.fn(),
-}));
 
 const mockPlayers = [
   { id: '1', realName: 'Baymax', playerName: 'baymax123', asset: 'meow' },
   { id: '2', realName: 'Bob', playerName: 'bob321', asset: 'woof' },
 ];
 
-describe('Players', () => {
-  it('displays a list of players', async () => {
-    (useQuery as jest.Mock).mockReturnValue({
-      data: { players: mockPlayers },
-      isLoading: false,
-      error: undefined,
-    });
+const withWrapper = (children: React.ReactNode) => (
+  <TestProvider>{children}</TestProvider>
+);
 
-    render(<Players />);
+describe('Players', () => {
+  it(' displays a list of players', async () => {
+    mockQuery({ players: mockPlayers });
+
+    render(withWrapper(<Players />));
 
     await waitFor(() => {
       expect(
@@ -38,25 +40,17 @@ describe('Players', () => {
   });
 
   it('displays loading state', () => {
-    (useQuery as jest.Mock).mockReturnValue({
-      data: undefined,
-      isLoading: true,
-      error: undefined,
-    });
+    mockQueryLoading();
 
-    render(<Players />);
+    render(withWrapper(<Players />));
 
     expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 
   it('displays error state', async () => {
-    (useQuery as jest.Mock).mockReturnValue({
-      data: undefined,
-      isLoading: false,
-      error: new Error('An error occurred'),
-    });
+    mockQueryError(new Error('oops'));
 
-    render(<Players />);
+    render(withWrapper(<Players />));
 
     await waitFor(() => {
       expect(screen.getByText('Unable to load players.')).toBeInTheDocument();
@@ -64,13 +58,9 @@ describe('Players', () => {
   });
 
   it('handles keyabord navigation', async () => {
-    (useQuery as jest.Mock).mockReturnValue({
-      data: { players: mockPlayers },
-      isLoading: false,
-      error: undefined,
-    });
+    mockQuery({ players: mockPlayers });
 
-    render(<Players />);
+    render(withWrapper(<Players />));
 
     await waitFor(() => {
       expect(screen.getAllByRole('listitem')).toHaveLength(2);
@@ -91,13 +81,9 @@ describe('Players', () => {
   });
 
   it('selects and displays player details when clicked', async () => {
-    (useQuery as jest.Mock).mockReturnValue({
-      data: { players: mockPlayers },
-      isLoading: false,
-      error: undefined,
-    });
+    mockQuery({ players: mockPlayers });
 
-    render(<Players />);
+    render(withWrapper(<Players />));
 
     await waitFor(() => {
       expect(
