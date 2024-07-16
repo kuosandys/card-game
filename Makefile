@@ -25,3 +25,5 @@ build-frontend:
 build-backend:
 	cd ./backend && go build -o ./bin/server && CARD_GAME_API=$(CARD_GAME_API) FRONTEND_URL=$(FRONTEND_URL) PORT=$(BACKEND_PORT) ./bin/server
 
+cypress:
+	cd ./cypress && yarn start

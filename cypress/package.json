@@ -1,0 +1,31 @@
+{
+  "name": "cypress",
+  "version": "0.0.0",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "yarn build:frontend && concurrently \"PORT=5050 yarn start:api\" \"CARD_GAME_API=http://localhost:5050 FRONTEND_URL=http://localhost:3030 PORT=8084 yarn start:backend\" \"yarn serve:frontend\" \"yarn cy:open\"",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "start:backend": "cd ../backend && go run main.go",
+    "start:backend:prod": "cd ../backend && go build -o server && ./server",
+    "build:frontend": "cd ../frontend && VITE_BACKEND_URL=http://localhost:8084 yarn build",
+    "serve:frontend": "cd ../frontend && npx serve -s dist -l 3030",
+    "start:api": "node index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cypress": "^13.13.0",
+    "serve": "^14.2.3",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18.20.0 <19",
+    "yarn": "^1.22.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "type": "module"
+}
