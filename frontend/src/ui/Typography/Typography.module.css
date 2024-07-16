@@ -31,3 +31,9 @@
 .noWrap {
   white-space: nowrap;
 }
+
+.helper {
+  color: var(--color-text-secondary);
+  font-style: italic;
+  font-size: var(--step--1);
+}

@@ -1,0 +1,41 @@
+@keyframes slide-down {
+  from {
+    max-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: 100vh;
+    opacity: 1;
+  }
+}
+
+.container {
+  animation: slide-down 0.2s ease-out;
+}
+
+.label {
+  width: 100%;
+}
+
+.form {
+  width: 100%;
+}
+
+.form > * + * {
+  margin-top: var(--space-xs);
+}
+
+.input {
+  background: none;
+  border: transparent;
+  color: inherit;
+  font-size: var(--step-1);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+  padding: 0;
+  width: 100%;
+}
+
+.input:focus {
+  outline: transparent;
+}

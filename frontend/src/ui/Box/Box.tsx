@@ -10,6 +10,7 @@ interface Props extends React.PropsWithChildren {
   gap?: 'sm' | 'md' | 'lg';
   justify?: 'start' | 'center' | 'between';
   pad?: 'sm' | 'md' | 'lg';
+  className?: string;
 }
 
 export const Box = forwardRef<HTMLDivElement, Props>(
@@ -23,6 +24,7 @@ export const Box = forwardRef<HTMLDivElement, Props>(
       gap,
       justify = 'start',
       pad,
+      className: additionalClassName,
       ...restProps
     }: Props,
 
@@ -37,6 +39,7 @@ export const Box = forwardRef<HTMLDivElement, Props>(
       align && styles[`align-${align}`],
       justify && styles[`justify-${justify}`],
       styles[`direction-${direction}`],
+      additionalClassName,
     ]
       .filter(Boolean)
       .join(' ');

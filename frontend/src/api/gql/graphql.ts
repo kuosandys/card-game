@@ -28,12 +28,28 @@ export type Scalars = {
   Float: { input: number; output: number };
 };
 
+export type Mutation = {
+  __typename?: 'Mutation';
+  submitPlayer: Player;
+};
+
+export type MutationSubmitPlayerArgs = {
+  input: PlayerInput;
+};
+
 export type Player = {
   __typename?: 'Player';
   asset: Scalars['String']['output'];
   id: Scalars['String']['output'];
   playerName: Scalars['String']['output'];
   realName: Scalars['String']['output'];
+};
+
+export type PlayerInput = {
+  asset: Scalars['String']['input'];
+  id: Scalars['String']['input'];
+  playerName: Scalars['String']['input'];
+  realName: Scalars['String']['input'];
 };
 
 export type PlayerSortInput = {

@@ -25,3 +25,12 @@ export const mockQueryError = (error: Error) => {
     error,
   });
 };
+
+export const mockMutation = <T>(mockData: T) => {
+  return vi.spyOn(api, 'useMutation').mockReturnValue({
+    mutate: vi.fn(),
+    data: mockData,
+    isLoading: false,
+    error: undefined,
+  });
+};
