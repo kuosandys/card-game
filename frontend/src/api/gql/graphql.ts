@@ -36,7 +36,21 @@ export type Player = {
   realName: Scalars['String']['output'];
 };
 
+export type PlayerSortInput = {
+  sortBy?: InputMaybe<Scalars['String']['input']>;
+  sortOrder?: InputMaybe<SortOrder>;
+};
+
 export type Query = {
   __typename?: 'Query';
   players: Array<Player>;
 };
+
+export type QueryPlayersArgs = {
+  sort?: InputMaybe<PlayerSortInput>;
+};
+
+export enum SortOrder {
+  Asc = 'ASC',
+  Desc = 'DESC',
+}

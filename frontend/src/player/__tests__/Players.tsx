@@ -13,8 +13,9 @@ import {
 import { Players } from '../Players';
 
 const mockPlayers = [
-  { id: '1', realName: 'Baymax', playerName: 'baymax123', asset: 'meow' },
-  { id: '2', realName: 'Bob', playerName: 'bob321', asset: 'woof' },
+  { id: '1', realName: 'Aardvark', playerName: 'aardvark123', asset: 'aard' },
+  { id: '2', realName: 'Capybara', playerName: 'capybara231', asset: 'capy' },
+  { id: '3', realName: 'Baymax', playerName: 'baymax321', asset: 'bay' },
 ];
 
 const withWrapper = (children: React.ReactNode) => (
@@ -31,11 +32,16 @@ describe('Players', () => {
       expect(
         screen.getByRole('heading', { name: 'Players' })
       ).toBeInTheDocument();
-      expect(screen.getAllByRole('listitem')).toHaveLength(2);
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
+      expect(
+        screen.getByRole('button', { name: /Aardvark/ })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /Capybara/ })
+      ).toBeInTheDocument();
       expect(
         screen.getByRole('button', { name: /Baymax/ })
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Bob/ })).toBeInTheDocument();
     });
   });
 
@@ -63,13 +69,13 @@ describe('Players', () => {
     render(withWrapper(<Players />));
 
     await waitFor(() => {
-      expect(screen.getAllByRole('listitem')).toHaveLength(2);
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
     });
 
     const firstPlayer = screen.getByRole('button', {
-      name: /Baymax/,
+      name: /Aardvark/,
     });
-    const secondPlayer = screen.getByRole('button', { name: /Bob/ });
+    const secondPlayer = screen.getByRole('button', { name: /Capybara/ });
 
     firstPlayer.focus();
     expect(firstPlayer).toHaveFocus();
@@ -87,35 +93,90 @@ describe('Players', () => {
 
     await waitFor(() => {
       expect(
+        screen.getByRole('button', { name: /Aardvark/ })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /Capybara/ })
+      ).toBeInTheDocument();
+      expect(
         screen.getByRole('button', { name: /Baymax/ })
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Bob/ })).toBeInTheDocument();
     });
 
     // select first player
-    userEvent.click(screen.getByRole('button', { name: /Baymax/ }));
+    userEvent.click(screen.getByRole('button', { name: /Aardvark/ }));
 
     await waitFor(() => {
       const playerDetails = screen.getByLabelText('Player Details');
       expect(playerDetails).toBeInTheDocument();
 
       const { getByText } = within(playerDetails);
-      expect(getByText('Baymax')).toBeInTheDocument();
-      expect(getByText('baymax123')).toBeInTheDocument();
-      expect(getByText('meow')).toBeInTheDocument();
+      expect(getByText('Aardvark')).toBeInTheDocument();
+      expect(getByText('aardvark123')).toBeInTheDocument();
+      expect(getByText('aard')).toBeInTheDocument();
     });
 
     // select second player
-    userEvent.click(screen.getByRole('button', { name: /Bob/ }));
+    userEvent.click(screen.getByRole('button', { name: /Capybara/ }));
 
     await waitFor(() => {
       const playerDetails = screen.getByLabelText('Player Details');
       expect(playerDetails).toBeInTheDocument();
 
       const { getByText } = within(playerDetails);
-      expect(getByText('Bob')).toBeInTheDocument();
-      expect(getByText('bob321')).toBeInTheDocument();
-      expect(getByText('woof')).toBeInTheDocument();
+      expect(getByText('Capybara')).toBeInTheDocument();
+      expect(getByText('capybara231')).toBeInTheDocument();
+      expect(getByText('capy')).toBeInTheDocument();
+    });
+  });
+
+  it('sorts players by real name in ascending order', async () => {
+    mockQuery({ players: mockPlayers });
+
+    render(withWrapper(<Players />));
+
+    await waitFor(() => {
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    });
+
+    mockQuery({
+      players: [...mockPlayers].sort((a, b) =>
+        a.realName.localeCompare(b.realName)
+      ),
+    });
+
+    userEvent.click(screen.getByRole('button', { name: /Sort Ascending/ }));
+
+    await waitFor(() => {
+      const players = screen.getAllByRole('listitem');
+      expect(players[0]).toHaveTextContent(/Aardvark/);
+      expect(players[1]).toHaveTextContent(/Baymax/);
+      expect(players[2]).toHaveTextContent(/Capybara/);
+    });
+  });
+
+  it('sorts players by real name in descending order', async () => {
+    mockQuery({ players: mockPlayers });
+
+    render(withWrapper(<Players />));
+
+    await waitFor(() => {
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    });
+
+    mockQuery({
+      players: [...mockPlayers].sort((a, b) =>
+        b.realName.localeCompare(a.realName)
+      ),
+    });
+
+    userEvent.click(screen.getByRole('button', { name: /Sort Descending/ }));
+
+    await waitFor(() => {
+      const players = screen.getAllByRole('listitem');
+      expect(players[0]).toHaveTextContent(/Capybara/);
+      expect(players[1]).toHaveTextContent(/Baymax/);
+      expect(players[2]).toHaveTextContent(/Aardvark/);
     });
   });
 });

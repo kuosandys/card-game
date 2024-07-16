@@ -12,7 +12,7 @@ interface ApiContextType {
   client: ApolloClient<NormalizedCacheObject>;
 }
 
-const ApiContext = createContext<ApiContextType | undefined>(undefined);
+export const ApiContext = createContext<ApiContextType | undefined>(undefined);
 
 interface ApiProviderProps {
   children: ReactNode;

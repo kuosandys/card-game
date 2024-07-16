@@ -4,7 +4,7 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { Box } from '@/ui/Box';
 
 import { PlayerDetails } from './PlayerDetails';
-import { PlayerList } from './PlayerList';
+import { PlayersList } from './PlayersList';
 import { Player } from './types';
 
 export const Players = () => {
@@ -28,7 +28,7 @@ export const Players = () => {
           asset={selectedPlayer.asset}
         />
       )}
-      <PlayerList
+      <PlayersList
         onSelectPlayer={handlePlayerSelect}
         selectedPlayer={selectedPlayer}
       />

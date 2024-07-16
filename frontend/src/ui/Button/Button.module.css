@@ -1,7 +1,11 @@
 .button {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-s);
   cursor: pointer;
   padding: var(--space-2xs) var(--space-xs);
-  border-radius: var(--border-radius-s);
+  font-size: var(--step--1);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
 }
 
 .button:disabled {
@@ -17,7 +21,7 @@
 
 .primary:hover,
 .primary:active,
-.selected {
+.primary-selected {
   background-color: var(--color-button-primary-hover);
 }
 
@@ -29,6 +33,20 @@
 
 .secondary:hover,
 .secondary:active,
-.selected {
+.secondary-selected {
   background-color: var(--color-button-secondary-hover);
+  color: var(--color-text-inverse);
+}
+
+.tertiary {
+  composes: button;
+  background-color: var(--color-button-tertiary);
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+.tertiary:hover,
+.tertiary:active,
+.tertiary-selected {
+  text-decoration: underline;
 }
