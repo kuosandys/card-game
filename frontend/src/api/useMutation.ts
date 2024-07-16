@@ -1,6 +1,8 @@
 import { gql, useMutation as useApolloMutation } from '@apollo/client';
 import { useContext } from 'react';
 
+import { reportError } from '@/errors';
+
 import { ApiContext } from './ApiProvider';
 
 export const useMutation = <Data>(
@@ -21,7 +23,7 @@ export const useMutation = <Data>(
     gql`
       ${mutation}
     `,
-    { variables }
+    { variables, onError: reportError }
   );
 
   return {

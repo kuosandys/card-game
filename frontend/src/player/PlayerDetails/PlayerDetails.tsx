@@ -1,6 +1,6 @@
 import { Box } from '@/ui/Box';
 import { Button } from '@/ui/Button';
-import { Loading } from '@/ui/Icons';
+import { Checkmark, Loading } from '@/ui/Icons';
 import { Typography } from '@/ui/Typography';
 
 import { usePlayerSubmit } from '../api/usePlayerSubmit';
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
-  const { submitPlayer, isLoading, data } = usePlayerSubmit();
+  const { submitPlayer, isLoading, data, error } = usePlayerSubmit();
 
   return (
     <Box
@@ -72,10 +72,17 @@ export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
             Submit
           </Button>
           {isLoading ? (
-            <Loading />
+            <Loading ariaLabel="Submitting player" />
+          ) : error ? (
+            <Typography variant="helper">
+              Unable to submit player, please try again later.
+            </Typography>
           ) : (
             data?.id === id && (
-              <Typography variant="helper">Submitted</Typography>
+              <Box direction="row" align="center">
+                <Checkmark ariaHidden={true} />
+                <Typography variant="helper">Submitted</Typography>
+              </Box>
             )
           )}
         </Box>

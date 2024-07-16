@@ -1,6 +1,8 @@
 import { gql, useQuery as useApolloQuery } from '@apollo/client';
 import { useContext } from 'react';
 
+import { reportError } from '@/errors';
+
 import { ApiContext } from './ApiProvider';
 
 export const useQuery = <
@@ -19,7 +21,7 @@ export const useQuery = <
     gql`
       ${query}
     `,
-    { variables }
+    { variables, onError: reportError }
   );
 
   return {

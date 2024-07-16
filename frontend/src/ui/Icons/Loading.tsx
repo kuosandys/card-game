@@ -1,11 +1,11 @@
 import { IconProps } from './icons';
 
-export const Loading = ({ ariaLabel, ariaHidden = true }: IconProps) => {
+export const Loading = ({ ariaLabel, ariaHidden }: IconProps) => {
   return (
     // <!-- By Sam Herbert (@sherb), for everyone. More @ http://goo.gl/7AJzbL -->
     <svg
-      width="24px"
-      height="24px"
+      width="30"
+      height="30"
       viewBox="0 0 38 38"
       xmlns="http://www.w3.org/2000/svg"
       aria-label={ariaLabel}
