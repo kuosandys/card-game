@@ -2,7 +2,7 @@ import { useQuery } from '@/api';
 
 import type { Player } from '../types';
 
-const GET_PLAYERS = `
+export const GET_PLAYERS = `
   query GetPlayers {
     players {
       id

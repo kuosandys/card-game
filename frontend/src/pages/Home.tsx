@@ -1,6 +1,12 @@
-import { usePlayers } from '@/player/usePlayers';
+import { Players } from '@/player';
+import { PageContainer } from '@/ui/PageContainer';
+import { Typography } from '@/ui/Typography';
 
 export const Home = () => {
-  const { data } = usePlayers();
-  return <div>Home</div>;
+  return (
+    <PageContainer>
+      <Typography variant="h1">Omnevo Card Game</Typography>
+      <Players />
+    </PageContainer>
+  );
 };

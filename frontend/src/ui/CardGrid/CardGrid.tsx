@@ -1,16 +1,17 @@
+import { Card } from './Card';
 import styles from './CardGrid.module.css';
 
 interface Props<T> {
   items: T[];
+  getCardLabel: (item: T) => string;
   onClickCard: (item: T) => void;
-  renderItem: (
-    item: T & { onClick: () => void; isSelected: boolean }
-  ) => React.ReactNode;
+  renderItem: (item: T) => React.ReactNode;
   selectedItems: string[];
 }
 
 export const CardGrid = <T extends { id: string }>({
   items,
+  getCardLabel,
   renderItem,
   onClickCard,
   selectedItems,
@@ -19,11 +20,14 @@ export const CardGrid = <T extends { id: string }>({
     <ul className={styles.cardGrid}>
       {items.map((item) => (
         <li className={styles.cardItem} key={item.id}>
-          {renderItem({
-            ...item,
-            onClick: () => onClickCard(item),
-            isSelected: selectedItems.includes(item.id),
-          })}
+          <Card
+            onClick={() => onClickCard(item)}
+            isSelected={selectedItems.includes(item.id)}
+            aria-label={getCardLabel(item)}
+            title={getCardLabel(item)}
+          >
+            {renderItem(item)}
+          </Card>
         </li>
       ))}
     </ul>

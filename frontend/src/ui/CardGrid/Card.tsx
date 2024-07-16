@@ -1,9 +1,9 @@
 import styles from './Card.module.css';
 
 export interface Props extends React.HTMLAttributes<HTMLButtonElement> {
-  children?: React.ReactNode;
-  isSelected?: boolean;
-  onClick?: () => void;
+  children: React.ReactNode;
+  isSelected: boolean;
+  onClick: () => void;
 }
 
 export const Card = ({

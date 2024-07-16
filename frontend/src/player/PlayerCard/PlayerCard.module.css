@@ -1,0 +1,12 @@
+.dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-s);
+}
+
+.dt {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}

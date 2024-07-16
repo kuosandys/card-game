@@ -2,7 +2,7 @@ import styles from './Typography.module.css';
 
 interface Props extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
-  variant: 'h1' | 'h2' | 'h3' | 'p' | 'helper';
+  variant: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'helper';
   noWrap?: boolean;
 }
 
