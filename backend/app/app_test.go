@@ -7,11 +7,13 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 	"time"
 
 	"github.com/kuosandys/omnevo-card-game/backend/config"
 	"github.com/kuosandys/omnevo-card-game/backend/internal/api"
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 )
 
 // TestApp is an integration test for the whole app
@@ -157,7 +159,7 @@ func TestApp(t *testing.T) {
 				Port:              "8881",
 			}
 
-			testApp, err := NewApp(cfg)
+			testApp, err := NewApp(cfg, logger.NewLogger(os.Stdout))
 			if err != nil {
 				t.Fatalf("Error creating app: %v", err)
 			}

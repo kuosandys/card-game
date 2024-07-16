@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"sort"
+
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 )
 
 // PlayerService defines an interface for interacting with the Player domain.
@@ -13,15 +15,17 @@ type PlayerService interface {
 }
 
 type playerService struct {
-	repo PlayerRepository
+	repo   PlayerRepository
+	logger *logger.Logger
 }
 
 var _ PlayerService = (*playerService)(nil)
 
 // NewPlayerService creates a new player service with a given repo (e.g. an external API client).
-func NewPlayerService(repo PlayerRepository) *playerService {
+func NewPlayerService(repo PlayerRepository, logger *logger.Logger) *playerService {
 	return &playerService{
-		repo: repo,
+		repo:   repo,
+		logger: logger,
 	}
 }
 
@@ -29,7 +33,9 @@ func NewPlayerService(repo PlayerRepository) *playerService {
 func (p *playerService) GetPlayers(ctx context.Context, sortBy *string, sortOrder *SortOrder) ([]*Player, error) {
 	apiPlayers, err := p.repo.FetchPlayers(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("unable to fetch players: %w", err)
+		errString := fmt.Errorf("unable to fetch players: %w", err)
+		p.logger.Error(errString)
+		return nil, errString
 	}
 
 	var players = make([]*Player, len(apiPlayers))
@@ -73,6 +79,6 @@ func sortPlayers(players []*Player, sortBy string, sortOrder SortOrder) []*Playe
 // SubmitPlayer submits a player.
 func (p *playerService) SubmitPlayer(ctx context.Context, player *Player) (*Player, error) {
 	// TODO: implement player submission.
-	fmt.Printf("Received player submission: %+v\n", *ToApiPlayer(player))
+	p.logger.Info("Received player submission:", *ToApiPlayer(player))
 	return player, nil
 }

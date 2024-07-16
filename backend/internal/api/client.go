@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"time"
+
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 )
 
 const (
@@ -16,15 +18,17 @@ const (
 type CardGameClient struct {
 	baseURL    string
 	httpClient *http.Client
+	logger     *logger.Logger
 }
 
 // NewCardGameClient creates a new CardGameClient with base URL and timeout configured.
-func NewCardGameClient(baseURL string, httpClientTimeout time.Duration) *CardGameClient {
+func NewCardGameClient(baseURL string, httpClientTimeout time.Duration, logger *logger.Logger) *CardGameClient {
 	return &CardGameClient{
 		baseURL: baseURL,
 		httpClient: &http.Client{
 			Timeout: httpClientTimeout,
 		},
+		logger: logger,
 	}
 }
 
@@ -32,18 +36,24 @@ func NewCardGameClient(baseURL string, httpClientTimeout time.Duration) *CardGam
 func (c *CardGameClient) FetchPlayers(ctx context.Context) ([]*ApiPlayer, error) {
 	res, err := c.fetch(ctx, PLAYERS_ENDPOINT)
 	if err != nil {
-		return nil, fmt.Errorf("unable to fetching players: %w", err)
+		errString := fmt.Errorf("unable to fetching players: %w", err)
+		c.logger.Error(errString)
+		return nil, err
 	}
 	defer res.Body.Close()
 
 	if res.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("invalid response from Card Game API, status code %d", res.StatusCode)
+		errString := fmt.Errorf("invalid response from Card Game API, status code %d", res.StatusCode)
+		c.logger.Error(errString)
+		return nil, errString
 	}
 
 	var apiPlayers []*ApiPlayer
 	err = json.NewDecoder(res.Body).Decode(&apiPlayers)
 	if err != nil {
-		return nil, fmt.Errorf("unable to decode response: %w", err)
+		errString := fmt.Errorf("unable to decode response: %w", err)
+		c.logger.Error(errString)
+		return nil, errString
 	}
 
 	return apiPlayers, nil
@@ -54,7 +64,9 @@ func (c *CardGameClient) fetch(ctx context.Context, path string) (*http.Response
 	url := fmt.Sprintf("%s%s", c.baseURL, path)
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
-		return nil, fmt.Errorf("unable to create request to %s: %w", url, err)
+		errString := fmt.Errorf("unable to create request to %s: %w", url, err)
+		c.logger.Error(errString)
+		return nil, errString
 	}
 
 	return c.httpClient.Do(req)

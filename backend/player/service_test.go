@@ -4,12 +4,13 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"io"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/kuosandys/omnevo-card-game/backend/internal/api"
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 )
 
 func TestPlayerService_GetPlayers(t *testing.T) {
@@ -103,7 +104,7 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 			playerService := NewPlayerService(&MockPlayerRepository{
 				players: tc.mockPlayers,
 				err:     tc.mockError,
-			})
+			}, logger.NewLogger(os.Stdout))
 			players, err := playerService.GetPlayers(context.Background(), tc.sortBy, tc.sortOrder)
 
 			if tc.expectedError != nil && err == nil {
@@ -126,11 +127,9 @@ func TestPlayerService_GetPlayers(t *testing.T) {
 func TestPlayerService_SubmitPlayer(t *testing.T) {
 	t.Run("successfully submits a player", func(t *testing.T) {
 		mockRepo := &MockPlayerRepository{}
-		playerService := NewPlayerService(mockRepo)
-
-		// TODO: update test case after submission is implemented.
-		r, w, _ := os.Pipe()
-		os.Stdout = w
+		var buf bytes.Buffer
+		mockLogger := logger.NewLogger(&buf)
+		playerService := NewPlayerService(mockRepo, mockLogger)
 
 		_, err := playerService.SubmitPlayer(context.Background(), &Player{
 			RealName:   "New",
@@ -140,15 +139,12 @@ func TestPlayerService_SubmitPlayer(t *testing.T) {
 		if err != nil {
 			t.Errorf("Unexpected error: %v", err)
 		}
-		w.Close()
 
-		var buf bytes.Buffer
-		io.Copy(&buf, r)
 		got := buf.String()
-		want := "Received player submission: {RealName:New PlayerName:new123 Asset:new}\n"
+		want := "Received player submission: {New new123 new}\n"
 
-		if got != want {
-			t.Errorf("Expected log %q but got %q", want, got)
+		if !strings.Contains(got, want) {
+			t.Errorf("Expected log to contain %q but got %q", want, got)
 		}
 	})
 }

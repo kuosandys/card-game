@@ -8,6 +8,7 @@ import (
 	"github.com/kuosandys/omnevo-card-game/backend/config"
 	"github.com/kuosandys/omnevo-card-game/backend/internal/api"
 	"github.com/kuosandys/omnevo-card-game/backend/internal/graphql"
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 	"github.com/kuosandys/omnevo-card-game/backend/player"
 )
 
@@ -18,12 +19,13 @@ const (
 // app is the main application and is an HTTP server.
 type app struct {
 	httpServer *http.Server
+	logger     *logger.Logger
 }
 
 // NewApp creates a new app with the provided configurations.
-func NewApp(cfg *config.Config) (*app, error) {
-	cardGameClient := api.NewCardGameClient(cfg.CardGameAPI, cfg.HttpClientTimeout)
-	playersService := player.NewPlayerService(cardGameClient)
+func NewApp(cfg *config.Config, logger *logger.Logger) (*app, error) {
+	cardGameClient := api.NewCardGameClient(cfg.CardGameAPI, cfg.HttpClientTimeout, logger)
+	playersService := player.NewPlayerService(cardGameClient, logger)
 	graphQLServer := graphql.NewGraphQLServer(playersService, cfg.AllowedOrigins)
 
 	mux := http.NewServeMux()
@@ -34,7 +36,7 @@ func NewApp(cfg *config.Config) (*app, error) {
 		Handler: mux,
 	}
 
-	return &app{httpServer: httpServer}, nil
+	return &app{httpServer: httpServer, logger: logger}, nil
 }
 
 // Run starts the app, running the HTTP server.

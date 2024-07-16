@@ -2,10 +2,13 @@ package api
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
+
+	"github.com/kuosandys/omnevo-card-game/backend/logger"
 )
 
 func TestCardGameClient_FetchPlayers(t *testing.T) {
@@ -52,7 +55,7 @@ func TestCardGameClient_FetchPlayers(t *testing.T) {
 			}))
 			defer server.Close()
 
-			client := NewCardGameClient(server.URL, 10*time.Second)
+			client := NewCardGameClient(server.URL, 10*time.Second, logger.NewLogger(io.Discard))
 			players, err := client.FetchPlayers(context.Background())
 
 			if tc.expectError && err == nil {
