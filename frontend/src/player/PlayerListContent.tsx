@@ -23,7 +23,7 @@ export const PlayerListContent = ({
 }: Props) => {
   if (isLoading) {
     return (
-      <Box justify="center" pad="lg">
+      <Box align="center" pad="lg">
         <Loading ariaLabel="Loading players" />
       </Box>
     );

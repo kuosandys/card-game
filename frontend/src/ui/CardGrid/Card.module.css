@@ -6,6 +6,8 @@
   padding: 0;
   text-align: start;
   width: 100%;
+  color: var(--color-text);
+  transition: all 0.1s ease-in;
 }
 
 .card:hover,

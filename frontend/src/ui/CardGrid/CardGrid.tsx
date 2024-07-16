@@ -19,8 +19,14 @@ export const CardGrid = <T extends { id: string }>({
 }: Props<T>) => {
   return (
     <ul className={styles.cardGrid} {...restProps}>
-      {items.map((item) => (
-        <li className={styles.cardItem} key={item.id}>
+      {items.map((item, index) => (
+        <li
+          className={styles.cardItem}
+          key={item.id}
+          style={{
+            animationDelay: `${getAnimationDelay(index)}s`,
+          }}
+        >
           <Card
             onClick={() => onClickCard(item)}
             isSelected={selectedItems.includes(item.id)}
@@ -34,3 +40,12 @@ export const CardGrid = <T extends { id: string }>({
     </ul>
   );
 };
+
+function getAnimationDelay(index: number, columns: number = 3) {
+  return (
+    0.03 *
+    (index -
+      columns * Math.floor(index / columns) +
+      Math.floor(index / columns))
+  );
+}
