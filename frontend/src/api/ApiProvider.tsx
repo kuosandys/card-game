@@ -6,7 +6,10 @@ import {
 } from '@apollo/client';
 import { ReactNode, createContext } from 'react';
 
-const backendPort = import.meta.env.BACKEND_PORT || '8080';
+const isDevelopment = import.meta.env.MODE === 'development';
+const backendUrl = isDevelopment
+  ? '/api'
+  : import.meta.env.VITE_BACKEND_URL || 'http://localhost:8080';
 
 interface ApiContextType {
   client: ApolloClient<NormalizedCacheObject>;
@@ -20,7 +23,7 @@ interface ApiProviderProps {
 
 export const ApiProvider = ({ children }: ApiProviderProps) => {
   const client = new ApolloClient({
-    uri: `http://localhost:${backendPort}/query`,
+    uri: `${backendUrl}/query`,
     cache: new InMemoryCache(),
   });
 

@@ -14,7 +14,15 @@ export default defineConfig({
     },
   },
   server: {
-    port: parseInt(process.env.FRONTEND_PORT || '3000'),
+    port: parseInt(process.env.PORT || '3000'),
+    host: '0.0.0.0',
+    proxy: {
+      '/api': {
+        target: process.env.VITE_BACKEND_URL || 'http://localhost:8080',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
   },
   test: {
     globals: true,
@@ -25,8 +33,5 @@ export default defineConfig({
       include: ['src/**'],
     },
     setupFiles: ['./src/test-utils/setUpTests.ts'],
-  },
-  define: {
-    'process.env.BACKEND_PORT': process.env.BACKEND_PORT,
   },
 });
