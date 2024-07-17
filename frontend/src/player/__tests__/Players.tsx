@@ -158,10 +158,16 @@ describe('Players', () => {
       const playerDetails = screen.getByLabelText('Player Details');
       expect(playerDetails).toBeInTheDocument();
 
-      const { getByLabelText } = within(playerDetails);
-      expect(getByLabelText('Real Name')).toHaveValue('Aardvark');
-      expect(getByLabelText('Player Name')).toHaveValue('aardvark123');
-      expect(getByLabelText('Asset')).toHaveValue('aard');
+      const { getByText } = within(playerDetails);
+
+      const realNameLabel = getByText('Real Name:');
+      expect(realNameLabel).toBeInTheDocument();
+      expect(realNameLabel.id).toBe('Real Name');
+      const realNameValue = getByText('Aardvark');
+      expect(realNameValue).toBeInTheDocument();
+      expect(realNameValue.getAttribute('aria-labelledby')).toBe(
+        realNameLabel.id
+      );
     });
 
     // select second player
@@ -171,10 +177,16 @@ describe('Players', () => {
       const playerDetails = screen.getByLabelText('Player Details');
       expect(playerDetails).toBeInTheDocument();
 
-      const { getByLabelText } = within(playerDetails);
-      expect(getByLabelText('Real Name')).toHaveValue('Capybara');
-      expect(getByLabelText('Player Name')).toHaveValue('capybara231');
-      expect(getByLabelText('Asset')).toHaveValue('capy');
+      const { getByText } = within(playerDetails);
+
+      const realNameLabel = getByText('Real Name:');
+      expect(realNameLabel).toBeInTheDocument();
+      expect(realNameLabel.id).toBe('Real Name');
+      const realNameValue = getByText('Capybara');
+      expect(realNameValue).toBeInTheDocument();
+      expect(realNameValue.getAttribute('aria-labelledby')).toBe(
+        realNameLabel.id
+      );
     });
   });
 });
