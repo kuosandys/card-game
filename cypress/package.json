@@ -11,7 +11,7 @@
     "start:backend:prod": "cd ../backend && go build -o server && ./server",
     "build:frontend": "cd ../frontend && VITE_BACKEND_URL=http://localhost:8084 yarn build",
     "serve:frontend": "cd ../frontend && npx serve -s dist -l 3030",
-    "start:api": "node index.js"
+    "start:api": "node mockCardGameAPI.js"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
