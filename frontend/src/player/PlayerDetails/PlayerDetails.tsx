@@ -1,3 +1,5 @@
+import * as t from 'io-ts';
+
 import { Box } from '@/ui/Box';
 import { Button } from '@/ui/Button';
 import { Checkmark, Loading } from '@/ui/Icons';
@@ -13,12 +15,39 @@ interface Props {
   id: string;
 }
 
+const FormSchema = t.type({
+  realName: t.string,
+  playerName: t.string,
+  asset: t.string,
+  id: t.string,
+});
+
+type FormSchema = t.TypeOf<typeof FormSchema>;
+
+const isFormDataValid = (data: unknown): boolean => {
+  const result = FormSchema.decode(data);
+  return result._tag === 'Right';
+};
+
 export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
   const { submitPlayer, isLoading, data, error } = usePlayerSubmit();
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    // TODO get actual form data from event target
+    const formData = { realName, playerName, asset, id };
+    if (isFormDataValid(formData)) {
+      submitPlayer(formData);
+    }
+  };
+
   return (
     <Box pad="lg" background="secondary" gap="md" className={styles.container}>
-      <form className={styles.form} aria-label="Player Details">
+      <form
+        className={styles.form}
+        aria-label="Player Details"
+        onSubmit={handleSubmit}
+      >
         <Box direction="column" gap="md">
           <label htmlFor="realName" className={styles.label}>
             <Typography variant="p">Real Name:</Typography>
@@ -58,11 +87,7 @@ export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
           </label>
         </Box>
         <Box direction="row" gap="lg" align="center">
-          <Button
-            onClick={() => submitPlayer({ realName, playerName, asset, id })}
-            disabled={isLoading}
-            type="button"
-          >
+          <Button disabled={isLoading} type="submit">
             Submit
           </Button>
           {isLoading ? (
