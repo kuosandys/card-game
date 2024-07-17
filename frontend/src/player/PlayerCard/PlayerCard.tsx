@@ -13,13 +13,13 @@ export const PlayerCard = ({ asset, playerName, realName }: Props) => {
     <dl className={styles.dl}>
       <dt className={styles.dt}>Real Name</dt>
       <dd>
-        <Typography variant="h3" noWrap>
+        <Typography variant="h4" noWrap>
           {realName}
         </Typography>
       </dd>
       <dt className={styles.dt}>Player Name</dt>
       <dd>
-        <Typography variant="h4" noWrap>
+        <Typography variant="h5" noWrap>
           {playerName}
         </Typography>
       </dd>
