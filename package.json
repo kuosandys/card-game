@@ -1,0 +1,17 @@
+{
+  "name": "omnevo-card-game",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {
+    "husky": "^9.0.11"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "lint:frontend": "cd frontend && yarn lint",
+    "typecheck:frontend": "cd frontend && yarn tsc --noEmit",
+    "format:frontend": "cd frontend && yarn prettier --log-level silent --write .",
+    "lint:backend": "cd backend && go vet ./...",
+    "format:backend": "cd backend && gofmt -w .",
+    "pre-commit": "npm run lint:frontend && npm run typecheck:frontend && npm run format:frontend && npm run lint:backend && npm run format:backend"
+  }
+}
