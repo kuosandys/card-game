@@ -46,6 +46,13 @@
     debug "^3.1.0"
     lodash.once "^4.1.1"
 
+"@types/cypress-axe@^0.11.0":
+  version "0.11.0"
+  resolved "https://registry.yarnpkg.com/@types/cypress-axe/-/cypress-axe-0.11.0.tgz#8c7bc58c05f823fe131a76ade16c28cae3d78da2"
+  integrity sha512-7/KTSkywYreBxt8akq2UxT0j0UnYB9VbYGMpxGWVLHtz7BQQokItNOU57vIQmUNHzfdZbJfno1CYJ5T2f9K1cQ==
+  dependencies:
+    cypress-axe "*"
+
 "@types/node@*":
   version "20.14.10"
   resolved "https://registry.yarnpkg.com/@types/node/-/node-20.14.10.tgz#a1a218290f1b6428682e3af044785e5874db469a"
@@ -198,6 +205,11 @@ aws4@^1.8.0:
   version "1.13.0"
   resolved "https://registry.yarnpkg.com/aws4/-/aws4-1.13.0.tgz#d9b802e9bb9c248d7be5f7f5ef178dc3684e9dcc"
   integrity sha512-3AungXC4I8kKsS9PuS4JH2nc+0bVY/mjgrephHTIi8fpEeGsTHBUJeosp0Wc1myYMElmD0B3Oc4XL/HVJ4PV2g==
+
+axe-core@^4.9.1:
+  version "4.9.1"
+  resolved "https://registry.yarnpkg.com/axe-core/-/axe-core-4.9.1.tgz#fcd0f4496dad09e0c899b44f6c4bb7848da912ae"
+  integrity sha512-QbUdXJVTpvUTHU7871ppZkdOLBeGUKBQWHkHrvN2V9IQWGMt61zf3B45BtzjxEJzYuj0JBjBZP/hmYS/R9pmAw==
 
 balanced-match@^1.0.0:
   version "1.0.2"
@@ -524,6 +536,11 @@ cross-spawn@^7.0.0, cross-spawn@^7.0.3:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
     which "^2.0.1"
+
+cypress-axe@*, cypress-axe@^1.5.0:
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/cypress-axe/-/cypress-axe-1.5.0.tgz#95082734583da77b51ce9b7784e14a442016c7a1"
+  integrity sha512-Hy/owCjfj+25KMsecvDgo4fC/781ccL+e8p+UUYoadGVM2ogZF9XIKbiM6KI8Y3cEaSreymdD6ZzccbI2bY0lQ==
 
 cypress@^13.13.0:
   version "13.13.0"

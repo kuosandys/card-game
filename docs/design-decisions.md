@@ -60,13 +60,15 @@ Additionally, GraphQL's ability to request only the required data fits well with
 
 Accessibility was a core requirement of the task, and it prompted several decisions:
 
-1. The player details display uses a `<form>` element to provide better context for understanding the information and the "Submit" button, even though the form is not currently editable.
+1. Accessibility testing is integrated into e2e testing with Cypress using axe-core, ensuring that accessibility requirements are met as part of the product's feature requirements.
 
 2. Keyboard navigation is tested in the `Players` feature test, as an example of how accessibility requirements can be integrated into the development process and encoded into tests.
 
 3. UI components are styled using CSS modules with design tokens for consistency. This allows semantic elements to be used for their intended purpose rather than chosen for styling.
 
-4. Controls are grouped logically with the elements they affect - in particular, the "Controls" section mentioned in the PO's rough sketch is modified in favour of placing players list sort controls with the player's list, and player submit button with the player details. This improves accessibility and UX by giving the user more context.
+4. The player details display uses a `<form>` element to provide better context for understanding the information and the "Submit" button, even though the form is not currently editable.
+
+5. Controls are grouped logically with the elements they affect - in particular, the "Controls" section mentioned in the PO's rough sketch is modified in favour of placing players list sort controls with the player's list, and player submit button with the player details. This improves accessibility and UX by giving the user more context.
 
 ## Focus on testing features
 

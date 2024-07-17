@@ -1,6 +1,7 @@
 describe('Players Page', () => {
   beforeEach(() => {
     cy.visit('/');
+    cy.injectAxe();
   });
 
   it('displays a list of players', () => {
@@ -9,6 +10,7 @@ describe('Players Page', () => {
       'have.length.at.least',
       1
     );
+    cy.checkA11y();
   });
 
   it('can sort players', () => {
@@ -74,6 +76,7 @@ describe('Players Page', () => {
       cy.contains('button', 'Submit').click();
     });
     cy.contains('Submitted').should('be.visible');
+    cy.checkA11y();
   });
 
   it('handles submission errors', () => {
