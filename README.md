@@ -11,10 +11,10 @@ This application is a web-based UI that displays information about players in a 
 ## Table of Contents
 
 - [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
 - [Development](#development)
 - [Testing](#testing)
 - [Production Build](#production-build)
-- [Folder structure](#folder-structure)
 
 ## Gettting Started
 
@@ -29,6 +29,10 @@ Additionally, the Makefile `make start` command uses the [`serve`](https://www.n
 The application uses environment variables to configure the backend and frontend. Please see the `.env.example` file in the root of the repo for configuration options, and duplicate its contents to an `.env` file with the desired values.
 
 Please note that the `make` commands below are to be executed from the root directory.
+
+## Project Structure
+
+The rest of this document includes commands for common tasks. For more information regarding project and folder structure, please see the [Project Structure document](./docs/project-structure.md).
 
 ## Development
 

@@ -1,6 +1,42 @@
-# Folder Structure
+# Project Structure
 
 ## Overview
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000', 'secondaryColor': '#f4f4f4', 'tertiaryColor': '#e0e0e0'}}}%%
+
+graph TB
+    subgraph Frontend[React App]
+        Apollo[Apollo Client]
+        Players[Players Component]
+        UI[UI Components]
+    end
+
+    subgraph Backend[Go Server]
+        GraphQL[GraphQL Server]
+        PlayerService[Player Service]
+        CardGameClient[Card Game API Client]
+    end
+
+    subgraph External
+        CardGameAPI[Card Game API]
+    end
+
+    Apollo --> Players
+    Players --> UI
+    Apollo <--> GraphQL
+    GraphQL --> PlayerService
+    PlayerService --> CardGameClient
+    CardGameClient <--> CardGameAPI
+
+    classDef default fill:#ffffff,stroke:#000000,stroke-width:2px;
+    classDef external fill:#f4f4f4,stroke:#000000,stroke-width:2px;
+
+    class Apollo,Players,UI,GraphQL,PlayerService,CardGameClient default;
+    class CardGameAPI external;
+```
+
+## Folder Structure
 
 ```
 omnevo-card-game/
