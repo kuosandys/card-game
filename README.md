@@ -2,6 +2,8 @@
 
 This application is a web-based UI that displays information about players in a card game. It contains a frontend web application and a backend for frontend (BFF) service, using GraphQL for communication.
 
+![The Card Game UI](./the-card-game.png)
+
 > [NOTE!]
 > tl;dr: `make start` will build the app and start the backend and frontend servers. The UI can then be accessed at `http://localhost:3000`.
 > For a list of key decisions made in this project, please refer to the [Design Decisions](./docs/DESIGN_DECISIONS.md) document.
@@ -21,7 +23,7 @@ Please ensure that the following are installed:
 - Yarn 1.22.0
 - Go 1.21.0
 
-Additionally, the Makefile uses npm `serve` package to serve the frontend in production mode. Please ensure that you have it installed if you would like to run the app in production mode (`make start`).
+Additionally, the Makefile uses npm `serve` package to serve the frontend in production mode. Please ensure that you have it installed if you would like to serve the built app locally (`make start`).
 
 The application uses environment variables to configure the backend and frontend. Please see the `.env.example` file in the root of the repo for more information, and create a `.env` file with the desired values.
 
@@ -75,11 +77,6 @@ make generate
 
 ## Testing
 
-### General guidelines
-
-- Focus on integration tests that test product features, rather than test coverage percentage, or unmaintainable unit tests.
-- Test the happy path, edge cases, and error states.
-
 ### Frontend
 
 The frontend uses Vitest and React Testing Library for testing.
@@ -110,7 +107,7 @@ To open Cypress and view the test specs:
 make cypress
 ```
 
-### Production Build
+## Production Build
 
 Dockerfiles are included for both the frontend and backend, and a docker-compose file is included to run the application. These can also be used to build the application with CI.
 
