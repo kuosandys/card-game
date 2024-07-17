@@ -1,5 +1,3 @@
-import * as t from 'io-ts';
-
 import { Box } from '@/ui/Box';
 import { Button } from '@/ui/Button';
 import { Checkmark, Loading } from '@/ui/Icons';
@@ -7,6 +5,8 @@ import { Typography } from '@/ui/Typography';
 
 import { usePlayerSubmit } from '../api/usePlayerSubmit';
 import styles from './PlayerDetails.module.css';
+import { PlayerField } from './PlayerField';
+import { isFormDataValid } from './formUtils';
 
 interface Props {
   realName: string;
@@ -14,20 +14,6 @@ interface Props {
   asset: string;
   id: string;
 }
-
-const FormSchema = t.type({
-  realName: t.string,
-  playerName: t.string,
-  asset: t.string,
-  id: t.string,
-});
-
-type FormSchema = t.TypeOf<typeof FormSchema>;
-
-const isFormDataValid = (data: unknown): boolean => {
-  const result = FormSchema.decode(data);
-  return result._tag === 'Right';
-};
 
 export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
   const { submitPlayer, isLoading, data, error } = usePlayerSubmit();
@@ -49,42 +35,10 @@ export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
         onSubmit={handleSubmit}
       >
         <Box direction="column" gap="md">
-          <label htmlFor="realName" className={styles.label}>
-            <Typography variant="p">Real Name:</Typography>
-            <input
-              type="text"
-              id="realName"
-              name="realName"
-              value={realName}
-              readOnly
-              className={styles.input}
-              aria-label="Real Name"
-            />
-          </label>
-          <label htmlFor="playerName" className={styles.label}>
-            <Typography variant="p">Player Name:</Typography>
-            <input
-              type="text"
-              id="playerName"
-              name="playerName"
-              value={playerName}
-              readOnly
-              className={styles.input}
-              aria-label="Player Name"
-            />
-          </label>
-          <label htmlFor="asset" className={styles.label}>
-            <Typography variant="p">Asset:</Typography>
-            <input
-              type="text"
-              id="asset"
-              name="asset"
-              value={asset}
-              readOnly
-              className={styles.input}
-              aria-label="Asset"
-            />
-          </label>
+          <input type="hidden" name="id" value={id} />
+          <PlayerField label="Real Name" value={realName} />
+          <PlayerField label="Player Name" value={playerName} />
+          <PlayerField label="Asset" value={asset} />
         </Box>
         <Box direction="row" gap="lg" align="center">
           <Button disabled={isLoading} type="submit">

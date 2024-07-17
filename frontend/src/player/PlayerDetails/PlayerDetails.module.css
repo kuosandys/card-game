@@ -25,17 +25,8 @@
   margin-top: var(--space-xs);
 }
 
-.input {
-  background: none;
-  border: transparent;
-  color: inherit;
+.value {
   font-size: var(--step-1);
   font-weight: var(--font-weight-bold);
-  line-height: 1.4;
-  padding: 0;
-  width: 100%;
-}
-
-.input:focus {
-  outline: transparent;
+  word-break: break-word;
 }
