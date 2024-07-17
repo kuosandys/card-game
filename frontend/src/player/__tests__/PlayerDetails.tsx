@@ -19,12 +19,35 @@ describe('PlayerDetails', () => {
     asset: 'bay',
   };
 
-  it('displays player details', () => {
+  it('displays player details', async () => {
     mockMutation({});
     render(withTestProvider(<PlayerDetails {...mockPlayer} />));
-    expect(screen.getByLabelText('Real Name')).toHaveValue('Baymax');
-    expect(screen.getByLabelText('Player Name')).toHaveValue('baymax123');
-    expect(screen.getByLabelText('Asset')).toHaveValue('bay');
+
+    const realNameLabel = screen.getByText('Real Name:');
+    expect(realNameLabel).toBeInTheDocument();
+    expect(realNameLabel.id).toBe('Real Name');
+    const realNameValue = screen.getByText('Baymax');
+    expect(realNameValue).toBeInTheDocument();
+    expect(realNameValue.getAttribute('aria-labelledby')).toBe(
+      realNameLabel.id
+    );
+
+    const playerNameLabel = screen.getByText('Player Name:');
+    expect(playerNameLabel).toBeInTheDocument();
+    expect(playerNameLabel.id).toBe('Player Name');
+
+    const playerNameValue = screen.getByText('baymax123');
+    expect(playerNameValue).toBeInTheDocument();
+    expect(playerNameValue.getAttribute('aria-labelledby')).toBe(
+      playerNameLabel.id
+    );
+
+    const assetLabel = screen.getByText('Asset:');
+    expect(assetLabel).toBeInTheDocument();
+    expect(assetLabel.id).toBe('Asset');
+    const assetValue = screen.getByText('bay');
+    expect(assetValue).toBeInTheDocument();
+    expect(assetValue.getAttribute('aria-labelledby')).toBe(assetLabel.id);
   });
 
   it('can submit the player', async () => {
