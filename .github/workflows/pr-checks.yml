@@ -1,0 +1,40 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-checks:
+    if: ${{ contains(github.event.pull_request.files.*.name, 'frontend/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18.20.0'
+      - name: Install dependencies
+        run: cd frontend && yarn install --frozen-lockfile
+      - name: Lint
+        run: cd frontend && yarn lint
+      - name: Typecheck
+        run: cd frontend && yarn tsc --noEmit
+      - name: Format
+        run: cd frontend && yarn prettier --check .
+      - name: Test
+        run: cd frontend && yarn test
+
+  backend-checks:
+    if: ${{ contains(github.event.pull_request.files.*.name, 'backend/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.21.0'
+      - name: Lint
+        run: cd backend && go vet ./...
+      - name: Test
+        run: cd backend && go test ./...

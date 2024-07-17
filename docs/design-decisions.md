@@ -98,18 +98,19 @@ A Makefile is used to provide an easy way to run common commands for the project
 
 The project is set up with team collaboration in mind. This includes documenting common actions, folder structure, and development instructions, and generally writing code that is easy to understand and extend. As is the convention for many Go projects, comments are included for the core types and methods.
 
-A pre-commit hook is also configured to autmatically run linting and formatting. This gives the developers early feedback, and reduces the roundtrip of pushing code to a remote repository, only to have syntax- or type-related issues to be discovered during CI runs.
+A pre-commit hook is configured to autmatically run linting and formatting. This gives the developers early feedback, and reduces the roundtrip of pushing code to a remote repository, only to have syntax- or type-related issues to be discovered during CI runs.
+
+GitHub Actions are set up to run similar checks on pull requests, including linting, formatting, type checking, and tests for both frontend and backend code. These checks only run if the PR contains changes in the respective directories.
+
+A pull request template is also provided to ensure developers provide the necessary context for their changes.
 
 ## Future Considerations
 
 While the current implementation meets the MVP requirements, there are several areas for potential improvement in the next iteration:
 
-### Automate pre-commit hook and Makefile tasks to run in CI
+### Automate build
 
-As the codebase is hosted in a git repo, certain tasks can be automated to run:
-
-- Running tests and linting on pull requests, commenting code coverage on PRs to provide feedback
-- Configuring a build pipeline (e.g. on tag) to automatically build and push built artefacts to remote repositories.
+A build pipeline can be configured with GitHub Actions (e.g. on pushed tag) to automatically build and push built artefacts to remote repositories.
 
 ### Caching API requests in the backend
 

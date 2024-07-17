@@ -15,6 +15,7 @@ This application is a web-based UI that displays information about players in a 
 - [Development](#development)
 - [Testing](#testing)
 - [Production Build](#production-build)
+- [Contributing](#contributing)
 
 ## Gettting Started
 
@@ -131,3 +132,23 @@ The application can be viewed at [http://localhost:3000](http://localhost:3000).
 ## Folder Structure
 
 More information regarding how the project is organized can be found in the [Folder Structure document](./docs/folder-structure.md).
+
+## Contributing
+
+### Committing your changes
+
+This project uses [semantic commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716) to provide a unified commit message format.
+
+This project uses a pre-commit hook to ensure coding standards are enforced. It runs linting, formatting, and type-checking.
+
+Please install dependenies for the hook from the root directory:
+
+```
+yarn install
+```
+
+### Opening a pull request
+
+GitHub Actions are configured to run on pull requests opened to the `main` branch. The checks include linting, formatting, and type-checking, and are only run if the PR contains changes in the respective directories (frontend or backend).
+
+Please include details for your pull request message using the provided template.
