@@ -4,9 +4,9 @@ This application is a web-based UI that displays information about players in a 
 
 ![The Card Game UI](./the-card-game.png)
 
-> [NOTE!]
-> tl;dr: `make start` will build the app and start the backend and frontend servers. The UI can then be accessed at `http://localhost:3000`.
-> For a list of key decisions made in this project, please refer to the [Design Decisions](./docs/DESIGN_DECISIONS.md) document.
+> [!NOTE]
+> tl;dr: `make start` will build the app and start the backend and frontend servers. The UI can then be accessed at [http://localhost:3000](http://localhost:3000).
+> For a list of key decisions made in this project, please refer to the [Design Decisions](./docs/design-decisions.md) document.
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@ This application is a web-based UI that displays information about players in a 
 - [Development](#development)
 - [Testing](#testing)
 - [Production Build](#production-build)
+- [Folder structure](#folder-structure)
 
 ## Gettting Started
 
@@ -23,9 +24,11 @@ Please ensure that the following are installed:
 - Yarn 1.22.0
 - Go 1.21.0
 
-Additionally, the Makefile uses npm `serve` package to serve the frontend in production mode. Please ensure that you have it installed if you would like to serve the built app locally (`make start`).
+Additionally, the Makefile `make start` command uses the [`serve`](https://www.npmjs.com/package/serve) package to serve the built frontend application. Please ensure that you have it installed.
 
-The application uses environment variables to configure the backend and frontend. Please see the `.env.example` file in the root of the repo for more information, and create a `.env` file with the desired values.
+The application uses environment variables to configure the backend and frontend. Please see the `.env.example` file in the root of the repo for configuration options, and duplicate its contents to an `.env` file with the desired values.
+
+Please note that the `make` commands below are to be executed from the root directory.
 
 ## Development
 
@@ -67,7 +70,7 @@ The backend application currently requires restarting the application to pick up
 
 ### GraphQL schema
 
-The GraphQL schema is used to generate both frontend and backend code. The schema is defined in `./backend/schema/schema.graphqls`.
+The GraphQL schema is used to generate both frontend and backend code, using Apollo Codegen and gqlgen respectively. The schema is defined in [this file](`./backend/schema/schema.graphqls`).
 
 To generate the frontend and backend code from the schema:
 
@@ -81,7 +84,7 @@ make generate
 
 The frontend uses Vitest and React Testing Library for testing.
 
-To run frontend tests in watch mode:
+To run all frontend tests in watch mode:
 
 ```
 make test-frontend
@@ -89,9 +92,9 @@ make test-frontend
 
 ### Backend
 
-The backend uses Go's built-in testing package for testing.
+The backend uses Go's built-in testing package.
 
-To run backend tests:
+To run all backend tests:
 
 ```
 make test-backend
@@ -107,9 +110,11 @@ To open Cypress and view the test specs:
 make cypress
 ```
 
+This also starts up the mock API server and the frontend and backend applications in production mode.
+
 ## Production Build
 
-Dockerfiles are included for both the frontend and backend, and a docker-compose file is included to run the application. These can also be used to build the application with CI.
+Dockerfiles are included for both the frontend and backend, and a `docker-compose.yml` file is included to run the full-stack application. These can also be used to build the application with CI.
 
 To build and start the docker containers:
 
@@ -117,4 +122,8 @@ To build and start the docker containers:
 docker-compose up --build
 ```
 
-The application can be viewed at `http://localhost:3000`.
+The application can be viewed at [http://localhost:3000](http://localhost:3000).
+
+## Folder Structure
+
+More information regarding how the project is organized can be found in the [Folder Structure document](./docs/folder-structure.md).
