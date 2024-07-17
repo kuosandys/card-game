@@ -8,7 +8,7 @@
 
 ## Impact Analysis
 
-<!-- Please select an impact level for your changes and include more infomration in the description if relevant -->
+<!-- Please select an impact level for your changes and include more information in the description if relevant -->
 
 - [ ] None (only select this if your change has no impact on production code)
 - [ ] Low
