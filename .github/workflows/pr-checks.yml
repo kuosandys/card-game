@@ -3,10 +3,13 @@ name: PR Checks
 on:
   pull_request:
     branches: [main]
+  push:
+    branches:
+      - '**'
 
 jobs:
   frontend-checks:
-    if: ${{ contains(github.event.pull_request.files.*.name, 'frontend/') }}
+    if: ${{ contains(join(github.event.pull_request.files.*.path, ' '), 'frontend/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -26,7 +29,7 @@ jobs:
         run: cd frontend && yarn test
 
   backend-checks:
-    if: ${{ contains(github.event.pull_request.files.*.name, 'backend/') }}
+    if: ${{ contains(join(github.event.pull_request.files.*.path, ' '), 'backend/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
