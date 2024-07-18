@@ -13,20 +13,10 @@
   animation: slide-down 0.2s ease-out;
 }
 
-.label {
-  width: 100%;
-}
-
 .form {
   width: 100%;
 }
 
 .form > * + * {
   margin-top: var(--space-xs);
-}
-
-.value {
-  font-size: var(--step-1);
-  font-weight: var(--font-weight-bold);
-  word-break: break-word;
 }

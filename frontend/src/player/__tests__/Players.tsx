@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
@@ -152,41 +152,66 @@ describe('Players', () => {
     });
 
     // select first player
-    userEvent.click(screen.getByRole('button', { name: /Aardvark/ }));
+    userEvent.click(screen.getByRole('button', { name: /Baymax/ }));
 
     await waitFor(() => {
       const playerDetails = screen.getByLabelText('Player Details');
       expect(playerDetails).toBeInTheDocument();
 
-      const { getByText } = within(playerDetails);
-
-      const realNameLabel = getByText('Real Name:');
+      const realNameLabel = screen.getByLabelText(/Real Name/);
       expect(realNameLabel).toBeInTheDocument();
-      expect(realNameLabel.id).toBe('Real Name');
-      const realNameValue = getByText('Aardvark');
-      expect(realNameValue).toBeInTheDocument();
-      expect(realNameValue.getAttribute('aria-labelledby')).toBe(
-        realNameLabel.id
-      );
+      const realNameTextarea = screen.getByRole('textbox', {
+        name: 'Real Name value',
+      });
+      expect(realNameTextarea).toBeInTheDocument();
+      expect(realNameTextarea).toHaveValue('Baymax');
+
+      const playerNameLabel = screen.getByLabelText(/Player Name/);
+      expect(playerNameLabel).toBeInTheDocument();
+      const playerNameTextarea = screen.getByRole('textbox', {
+        name: 'Player Name value',
+      });
+      expect(playerNameTextarea).toBeInTheDocument();
+      expect(playerNameTextarea).toHaveValue('baymax321');
+
+      const assetLabel = screen.getByLabelText(/Asset/);
+      expect(assetLabel).toBeInTheDocument();
+      const assetTextarea = screen.getByRole('textbox', {
+        name: 'Asset value',
+      });
+      expect(assetTextarea).toBeInTheDocument();
+      expect(assetTextarea).toHaveValue('bay');
     });
 
     // select second player
     userEvent.click(screen.getByRole('button', { name: /Capybara/ }));
 
     await waitFor(() => {
-      const playerDetails = screen.getByLabelText('Player Details');
+      const playerDetails = screen.getByLabelText(/Player Details/);
       expect(playerDetails).toBeInTheDocument();
 
-      const { getByText } = within(playerDetails);
-
-      const realNameLabel = getByText('Real Name:');
+      const realNameLabel = screen.getByLabelText(/Real Name/);
       expect(realNameLabel).toBeInTheDocument();
-      expect(realNameLabel.id).toBe('Real Name');
-      const realNameValue = getByText('Capybara');
-      expect(realNameValue).toBeInTheDocument();
-      expect(realNameValue.getAttribute('aria-labelledby')).toBe(
-        realNameLabel.id
-      );
+      const realNameTextarea = screen.getByRole('textbox', {
+        name: 'Real Name value',
+      });
+      expect(realNameTextarea).toBeInTheDocument();
+
+      const playerNameLabel = screen.getByLabelText(/Player Name/);
+      expect(playerNameLabel).toBeInTheDocument();
+      const playerNameTextarea = screen.getByRole('textbox', {
+        name: 'Player Name value',
+      });
+      expect(playerNameTextarea).toBeInTheDocument();
+      expect(playerNameTextarea).toHaveValue('capybara231');
+
+      const assetLabel = screen.getByLabelText(/Asset/);
+      expect(assetLabel).toBeInTheDocument();
+      const assetTextarea = screen.getByRole('textbox', {
+        name: 'Asset value',
+      });
+      expect(assetTextarea).toBeInTheDocument();
+      expect(assetTextarea).toHaveValue('capy');
     });
   });
 });
