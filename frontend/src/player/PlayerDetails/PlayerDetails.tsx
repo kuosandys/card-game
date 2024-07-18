@@ -34,7 +34,7 @@ export const PlayerDetails = ({ realName, playerName, asset, id }: Props) => {
         aria-label="Player Details"
         onSubmit={handleSubmit}
       >
-        <Box direction="column" gap="md">
+        <Box direction="column" gap="md" align="stretch">
           <input type="hidden" name="id" value={id} />
           <PlayerField label="Real Name" value={realName} />
           <PlayerField label="Player Name" value={playerName} />

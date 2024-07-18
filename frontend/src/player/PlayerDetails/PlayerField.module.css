@@ -1,0 +1,13 @@
+.textArea {
+  background: transparent;
+  border: transparent;
+  font-size: var(--step-1);
+  font-weight: var(--font-weight-bold);
+  min-height: 1.5em;
+  outline: transparent;
+  overflow: hidden;
+  padding: 0;
+  resize: none;
+  width: 100%;
+  word-break: break-word;
+}

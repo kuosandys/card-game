@@ -23,31 +23,32 @@ describe('PlayerDetails', () => {
     mockMutation({});
     render(withTestProvider(<PlayerDetails {...mockPlayer} />));
 
-    const realNameLabel = screen.getByText('Real Name:');
+    const playerDetails = screen.getByLabelText('Player Details');
+    expect(playerDetails).toBeInTheDocument();
+
+    const realNameLabel = screen.getByLabelText(/Real Name/);
     expect(realNameLabel).toBeInTheDocument();
-    expect(realNameLabel.id).toBe('Real Name');
-    const realNameValue = screen.getByText('Baymax');
-    expect(realNameValue).toBeInTheDocument();
-    expect(realNameValue.getAttribute('aria-labelledby')).toBe(
-      realNameLabel.id
-    );
+    const realNameTextarea = screen.getByRole('textbox', {
+      name: 'Real Name value',
+    });
+    expect(realNameTextarea).toBeInTheDocument();
+    expect(realNameTextarea).toHaveValue('Baymax');
 
-    const playerNameLabel = screen.getByText('Player Name:');
+    const playerNameLabel = screen.getByLabelText(/Player Name/);
     expect(playerNameLabel).toBeInTheDocument();
-    expect(playerNameLabel.id).toBe('Player Name');
+    const playerNameTextarea = screen.getByRole('textbox', {
+      name: 'Player Name value',
+    });
+    expect(playerNameTextarea).toBeInTheDocument();
+    expect(playerNameTextarea).toHaveValue('baymax123');
 
-    const playerNameValue = screen.getByText('baymax123');
-    expect(playerNameValue).toBeInTheDocument();
-    expect(playerNameValue.getAttribute('aria-labelledby')).toBe(
-      playerNameLabel.id
-    );
-
-    const assetLabel = screen.getByText('Asset:');
+    const assetLabel = screen.getByLabelText(/Asset/);
     expect(assetLabel).toBeInTheDocument();
-    expect(assetLabel.id).toBe('Asset');
-    const assetValue = screen.getByText('bay');
-    expect(assetValue).toBeInTheDocument();
-    expect(assetValue.getAttribute('aria-labelledby')).toBe(assetLabel.id);
+    const assetTextarea = screen.getByRole('textbox', {
+      name: 'Asset value',
+    });
+    expect(assetTextarea).toBeInTheDocument();
+    expect(assetTextarea).toHaveValue('bay');
   });
 
   it('can submit the player', async () => {
