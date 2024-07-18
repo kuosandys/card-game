@@ -30,7 +30,7 @@ export const PlayerField = ({
 
   return (
     <Box>
-      <label htmlFor={`${label}-input`} className={styles.label}>
+      <label htmlFor={`${label}-input`}>
         <Typography variant="p">{label}:</Typography>
       </label>
       <textarea
