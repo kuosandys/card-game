@@ -1,8 +1,6 @@
-# Omnevo Card Game
+# Card Game
 
 This application is a web-based UI that displays information about players in a card game. It contains a frontend web application and a backend for frontend (BFF) service, using GraphQL for communication.
-
-![The Card Game UI](./the-card-game.png)
 
 > [!NOTE]
 > tl;dr: `make start` will build the app and start the backend and frontend servers. The UI can then be accessed at [http://localhost:3000](http://localhost:3000).
@@ -17,7 +15,7 @@ This application is a web-based UI that displays information about players in a 
 - [Production Build](#production-build)
 - [Contributing](#contributing)
 
-## Gettting Started
+## Getting Started
 
 Please ensure that the following are installed:
 
@@ -141,7 +139,7 @@ This project uses [semantic commit messages](https://gist.github.com/joshbuchea/
 
 This project uses a pre-commit hook to ensure coding standards are enforced. It runs linting, formatting, and type-checking.
 
-Please install dependenies for the hook from the root directory:
+Please install dependencies for the hook from the root directory:
 
 ```
 yarn install
